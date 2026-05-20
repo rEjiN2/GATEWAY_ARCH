@@ -1,0 +1,1 @@
+export { encryptCaptcha } from "./encryption";

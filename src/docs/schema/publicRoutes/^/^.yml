@@ -1,0 +1,32 @@
+/publicRoutes^^/:
+  get:
+    tags:
+      - public - ^
+    summary: ""
+    security:
+      - BasicAuth: []
+    parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+            - active
+            - inActive
+      - name: langspec
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+            - ara
+            - en
+            - eng
+    responses:
+      "200":
+        description: OK
+      "401":
+        description: Unauthorized - Invalid or missing authentication credentials
+      "403":
+        description: Forbidden - Valid credentials but insufficient permissions
